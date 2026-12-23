@@ -2,10 +2,10 @@ package ec.edu.uce.avanzada;
 
 import java.time.LocalDate;
 
-import ec.edu.uce.avanzada.application.PasaporteService;
-import ec.edu.uce.avanzada.application.PersonaService;
-import ec.edu.uce.avanzada.domain.model.Pasaporte;
-import ec.edu.uce.avanzada.domain.model.Persona;
+import ec.edu.uce.avanzada.application.HistoriaClinicaService;
+import ec.edu.uce.avanzada.application.PacienteService;
+import ec.edu.uce.avanzada.domain.model.HistoriaClinica;
+import ec.edu.uce.avanzada.domain.model.Paciente;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -14,10 +14,10 @@ import jakarta.inject.Inject;
 @QuarkusMain
 public class Main implements QuarkusApplication{
     @Inject
-    private  PersonaService personaService;
+    private  PacienteService pacienteService;
 
     @Inject
-    private PasaporteService pasaporteService;
+    private HistoriaClinicaService historiaClinicaService;
 
     public static void main(String[] args) {
         Quarkus.run(Main.class, args);
@@ -27,33 +27,35 @@ public class Main implements QuarkusApplication{
     @Override
     public int run(String... args) throws Exception {
         
-        /*
-        //insertar Persona sin pasaporte
-        Persona p1=new Persona();
-        p1.setCedula("0401938022");
-        p1.setNombre("David");
-        //this.personaService.guardar(p1);
-        */
-
-        /*
+        
+        //insertar Paciente sin pasaporte
+        Paciente pa1=new Paciente();
+        pa1.setCedula("0401938022");
+        pa1.setNombre("David");
+        pa1.setApellido("Herrera");
+        //this.pacienteService.guardar(pa1);
+        
+        
+        
         //insertar Persona con su pasaporte
-        Persona p2=new Persona();
-        p2.setCedula("0401995321");
-        p2.setNombre("Matias");
-        //this.personaService.guardar(p2);//cometo pero tengo que generar desencadenamiento en casacada
+        Paciente pa2=new Paciente();
+        pa2.setCedula("0401995321");
+        pa2.setNombre("Matias");
+        pa2.setApellido("Nuñez");
+        //this.pacienteService.guardar(pa2);
 
-        Pasaporte pas1=new Pasaporte();
-        pas1.setFechaEmision(LocalDate.now());
-        pas1.setNumero("021212212");
-        pas1.setPersona(p2);
-        this.pasaporteService.guardar(pas1);
-        */
+        HistoriaClinica his1=new HistoriaClinica();
+        his1.setTipoSangre("O+");
+        his1.setFechaApertura(LocalDate.now());
+        his1.setPaciente(pa2);
+        //this.historiaClinicaService.guardar(his1);
+        
 
-        /*Persona persona=this.personaService.buscarPorId(1);
-        System.out.println(persona);*/
+        Paciente persona=this.pacienteService.buscarPorId(1);
+        System.out.println(persona);
 
-        Pasaporte pasaporte=this.pasaporteService.buscarPorId(2);
-        System.out.println(pasaporte);
+        HistoriaClinica historia=this.historiaClinicaService.buscarPorId(1);
+        System.out.println(historia);
         
         return 0;
     }
