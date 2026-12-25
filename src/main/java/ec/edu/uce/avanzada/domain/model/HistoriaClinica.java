@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -25,14 +26,15 @@ public class HistoriaClinica {
     @Column(name="hist_fecha_apertura")
     private LocalDate fechaApertura;
 
-    @OneToOne(cascade={CascadeType.MERGE,CascadeType.PERSIST})
+    //@OneToOne(cascade={CascadeType.MERGE,CascadeType.PERSIST},fetch = FetchType.EAGER)
+    @OneToOne(cascade={CascadeType.MERGE,CascadeType.PERSIST},fetch = FetchType.LAZY)
     @JoinColumn(name="hist_id_paciente")
     private Paciente paciente;
 
     @Override
     public String toString() {
         return "HistoriaClinica [id=" + id + ", tipoSangre=" + tipoSangre + ", fechaApertura=" + fechaApertura
-                + ", paciente=" + paciente + "]";
+                +  "]";
     }
 
     public Integer getId() {
