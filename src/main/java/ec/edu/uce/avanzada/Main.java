@@ -5,72 +5,62 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ec.edu.uce.avanzada.application.ClienteService;
-import ec.edu.uce.avanzada.application.PasaporteService;
+import ec.edu.uce.avanzada.application.EscuderiaService;
 import ec.edu.uce.avanzada.application.PedidoService;
-import ec.edu.uce.avanzada.application.PersonaService;
+import ec.edu.uce.avanzada.application.PilotoService;
 import ec.edu.uce.avanzada.domain.model.Cliente;
+import ec.edu.uce.avanzada.domain.model.Escuderia;
 import ec.edu.uce.avanzada.domain.model.Pedido;
+import ec.edu.uce.avanzada.domain.model.Piloto;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
 
 @QuarkusMain
-public class Main implements QuarkusApplication{
-    @Inject
-    private  PersonaService personaService;
+public class Main implements QuarkusApplication {
 
     @Inject
-    private PasaporteService pasaporteService;
-
+    private EscuderiaService escuderiaService;
     @Inject
-    private ClienteService clienteService;
-    @Inject
-    private PedidoService pedidoService;
+    private PilotoService pilotoService;
 
     public static void main(String[] args) {
         Quarkus.run(Main.class, args);
     }
 
-
     @Override
     public int run(String... args) throws Exception {
-            
-        Cliente cl1=new Cliente();
-        cl1.setCedula("0401938022");
-        cl1.setNombre("David");
 
-        Pedido p1=new Pedido();
-        p1.setNumero("PD-001");
-        p1.setFecha(LocalDate.now());
-        p1.setCliente(cl1);
+        Escuderia eq1 = new Escuderia();
+        eq1.setNombre("Oracle Red Bull Racing");
+        eq1.setPais("Austria");
 
-        Pedido p2=new Pedido();
-        p2.setNumero("PD-002");
-        p2.setFecha(LocalDate.now());
-        p2.setCliente(cl1);
+        Piloto p1 = new Piloto();
+        p1.setNombre("Max Verstappen");
+        p1.setNumero(1);
+        p1.setEscuderia(eq1);
 
-        Pedido p3=new Pedido();
-        p3.setNumero("PD-003");
-        p3.setFecha(LocalDate.now());
-        p3.setCliente(cl1);
+        Piloto p2 = new Piloto();
+        p2.setNombre("Liam Lawson");
+        p2.setNumero(30);
+        p2.setEscuderia(eq1);
 
-        List<Pedido> pedidos = new ArrayList<>();
-        pedidos.add(p1);
-        pedidos.add(p2);
-        pedidos.add(p3);
-        cl1.setPedidos(pedidos);
+        Piloto p3 = new Piloto();
+        p3.setNombre("Yuki Tsunoda");
+        p3.setNumero(22);
+        p3.setEscuderia(eq1);
 
-        //this.clienteService.guardar(cl1);
+        eq1.setPilotos(List.of(p1, p2, p3));
 
-        Cliente cliente = this.clienteService.buscarPorId(cl1.getId());
-        System.out.println(cliente);
+        // this.escuderiaService.insertar(eq1);
+        Escuderia equipoEncontrado = this.escuderiaService.buscarPorId(1);
+        System.out.println(equipoEncontrado);
 
+        for (Piloto p : equipoEncontrado.getPilotos()) {
+            System.out.println(p);
+        }
 
-
-        
-
-        
         return 0;
     }
 
